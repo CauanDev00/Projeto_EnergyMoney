@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energy Money</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo-area">
+      <img src="img/logo.png" alt="Logo Energy Money" class="logo">
+      <h1>Energy Money</h1>
+    </div>
+    <a href="index2.html" class="btn-nav">Login / Cadastro</a>
+  </header>
+
+  <!-- Carrossel -->
+  <main>
+    <div class="carrossel-container">
+      <button class="seta seta-esquerda" onclick="mudarSlide(-1)">&#10094;</button>
+
+      <div class="slides" id="slides">
+        <div class="slide ativo">
+          <img src="img/importancia.jpeg" alt="Importância da Educação Financeira">
+        </div>
+        <div class="slide">
+          <img src="img/grafico.png" alt="Gráfico Educação Financeira">
+        </div>
+        <div class="slide">
+          <img src="img/exemplo1.jpeg" alt="Exemplo 1">
+        </div>
+        <div class="slide">
+          <img src="img/exemplo2.jpeg" alt="Exemplo 2">
+        </div>
+      </div>
+
+      <button class="seta seta-direita" onclick="mudarSlide(1)">&#10095;</button>
+    </div>
+
+    <!-- Bolinhas -->
+    <div class="bolinhas">
+      <span class="bolinha ativa" onclick="irParaSlide(0)"></span>
+      <span class="bolinha" onclick="irParaSlide(1)"></span>
+      <span class="bolinha" onclick="irParaSlide(2)"></span>
+      <span class="bolinha" onclick="irParaSlide(3)"></span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

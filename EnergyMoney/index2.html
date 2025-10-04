@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aba de Cadastro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <aside class="side">
+      <div class="logo">MinhaApp</div>
+      <h2 class="hero-title">Crie sua conta</h2>
+      <p class="hero-text">Cadastre-se em segundos e aproveite todas as funcionalidades.</p>
+      <p class="small">Já tem conta? Selecione "Entrar".</p>
+    </aside>
+
+    <section class="tabs">
+      <input type="radio" name="tab" id="tab-cad" checked>
+      <input type="radio" name="tab" id="tab-login">
+
+      <div class="tab-heads">
+        <label for="tab-login">Entrar</label>
+        <label for="tab-cad">Cadastro</label>
+      </div>
+
+      <div class="form-wrap">
+        <!-- Login -->
+        <div class="pane" id="pane-login" style="display:none">
+          <form>
+            <label class="field-label">E-mail</label>
+            <input type="email" placeholder="seu@exemplo.com" required>
+            <label class="field-label">Senha</label>
+            <input type="password" placeholder="••••••••" required>
+            <div class="actions">
+              <button type="button" class="ghost">Esqueci a senha</button>
+              <button type="submit" class="btn">Entrar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Cadastro -->
+        <div class="pane" id="pane-cad">
+          <form>
+            <div class="row">
+              <div class="field">
+                <label class="field-label">Nome completo</label>
+                <input type="text" placeholder="Ex.: Ana Souza" required>
+              </div>
+              <div class="field">
+                <label class="field-label">Telefone</label>
+                <input type="tel" placeholder="(00) 90000-0000">
+              </div>
+            </div>
+
+            <label class="field-label">E-mail</label>
+            <input type="email" placeholder="seu@exemplo.com" required>
+
+            <div class="row">
+              <div class="field">
+                <label class="field-label">Senha</label>
+                <input type="password" placeholder="Mín. 8 caracteres" pattern=".{8,}" required>
+              </div>
+              <div class="field">
+                <label class="field-label">Confirmar senha</label>
+                <input type="password" placeholder="Repita a senha" required>
+              </div>
+            </div>
+
+            <label class="field-label">Data de nascimento</label>
+            <input type="text" placeholder="DD/MM/AAAA">
+
+            <label class="field-label">Como ficou sabendo?</label>
+            <select>
+              <option>Pesquisa no Google</option>
+              <option>Indicação</option>
+              <option>Redes sociais</option>
+              <option>Outro</option>
+            </select>
+
+            <div class="check">
+              <input type="checkbox" id="terms">
+              <label for="terms" class="note">Li e concordo com os <strong>Termos</strong>.</label>
+            </div>
+
+            <div class="actions">
+              <button type="reset" class="ghost">Limpar</button>
+              <button type="submit" class="btn">Criar conta</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const rCad = document.getElementById('tab-cad');
+    const rLogin = document.getElementById('tab-login');
+    const paneCad = document.getElementById('pane-cad');
+    const paneLogin = document.getElementById('pane-login');
+
+    function togglePanes(){
+      if(rLogin.checked){ paneLogin.style.display='block'; paneCad.style.display='none'; }
+      else{ paneLogin.style.display='none'; paneCad.style.display='block'; }
+    }
+    rCad.addEventListener('change',togglePanes);
+    rLogin.addEventListener('change',togglePanes);
+    togglePanes();
+  </script>
+</body>
+</html>
